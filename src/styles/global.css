@@ -5,6 +5,7 @@
     /* Standard properties for Firefox */
     scrollbar-width: thin;
     scrollbar-color: theme('colors.blue.500') theme('colors.blue.200');
+    scroll-behavior: smooth;
   }
 
   /* Webkit engine properties for Chrome, Safari, and Edge */

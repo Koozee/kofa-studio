@@ -8,7 +8,7 @@ const [t0, t1, t2, t3, t4, t5] = TESTIMONIALS;
 <section class="w-full py-12 sm:py-16 px-10 flex flex-col items-center scroll-mt-8" id="testimonial">
     <!-- Header -->
     <div class="text-center mb-14 max-w-2xl">
-        <h2 class="text-2xl sm:text-3xl lg:text-[2.2rem] font-extrabold text-slate-900 leading-tight">Apa Kata Mereka?</h2>
+        <h2 class="section-heading text-2xl sm:text-3xl lg:text-[2.2rem] font-extrabold text-slate-900 leading-tight">Apa Kata Mereka?</h2>
         <p class="text-sm sm:text-base lg:text-[1.05rem] text-slate-500 font-medium w-full mt-5">Cerita manis dari klien-klien hebat yang pernah berkolaborasi dengan Kofa Studio.</p>
     </div>
 
@@ -16,16 +16,16 @@ const [t0, t1, t2, t3, t4, t5] = TESTIMONIALS;
     <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-5">
 
         <!-- ROW 1 -->
-        <CardTestimonial testimonial={t0} class="md:col-span-2 min-h-70" textSize="lg" glowPosition="top-right" />
-        <CardTestimonial testimonial={t1} class="min-h-70" textSize="sm" glowPosition="top-left" />
+        <CardTestimonial testimonial={t0} class="testimonial-card md:col-span-2 min-h-70" textSize="lg" glowPosition="top-right" />
+        <CardTestimonial testimonial={t1} class="testimonial-card min-h-70" textSize="sm" glowPosition="top-left" />
 
         <!-- ROW 2 -->
-        <CardTestimonial testimonial={t2} class="min-h-62" textSize="sm" glowPosition="bottom-right" />
-        <CardTestimonial testimonial={t3} class="md:col-span-2 min-h-62" textSize="md" glowPosition="bottom-right" />
+        <CardTestimonial testimonial={t2} class="testimonial-card min-h-62" textSize="sm" glowPosition="bottom-right" />
+        <CardTestimonial testimonial={t3} class="testimonial-card md:col-span-2 min-h-62" textSize="md" glowPosition="bottom-right" />
 
         <!-- ROW 3 -->
-        <CardTestimonial testimonial={t4} class="md:col-span-2 min-h-57" textSize="sm" glowPosition="bottom-left" />
-        <CardTestimonial testimonial={t5} class="min-h-57" textSize="sm" glowPosition="bottom-right" />
+        <CardTestimonial testimonial={t4} class="testimonial-card md:col-span-2 min-h-57" textSize="sm" glowPosition="bottom-left" />
+        <CardTestimonial testimonial={t5} class="testimonial-card min-h-57" textSize="sm" glowPosition="bottom-right" />
 
     </div>
 </section>
