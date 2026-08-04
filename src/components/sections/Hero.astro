@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import heroImage from "../../assets/images/hero-image.webp";
+import particleHero from "../../assets/images/particle-hero.webp";
+import Button from "../ui/Button.astro";
+---
+
+<section
+    class="flex flex-col-reverse lg:flex-row items-center justify-center gap-6 lg:gap-5 w-full min-h-screen bg-[#FAF7F0] px-6 pt-24 pb-16 sm:px-10 lg:pt-10 lg:pb-10 scroll-mt-10" id="home"
+>
+    <!-- Teks & CTA -->
+    <article
+        class="relative w-full lg:w-1/2 flex flex-col items-center lg:items-start justify-center gap-6 lg:gap-10 text-center lg:text-left"
+    >
+        <!-- Dekorasi particle: hanya tampil di lg ke atas -->
+        <Image
+            src={particleHero}
+            alt="3 blue line hero"
+            class="absolute top-0 right-0 pointer-events-none hidden lg:block"
+        />
+        <h1 class="font-bold text-4xl sm:text-5xl lg:text-6xl leading-tight">
+            Membangun Teknologi Merancang Imajinasi
+        </h1>
+        <p
+            class="font-light text-base sm:text-lg lg:text-xl leading-relaxed max-w-lg lg:max-w-none"
+        >
+            <span class="font-semibold text-amber-600">"You name it,</span>
+            <span class="font-semibold text-blue-600"> we build it!</span>
+            Solusi IT dan Edukasi Kreatif tanpa batas. Request dan custom idemu bersama
+            kami sekarang."
+        </p>
+        <div
+            class="flex flex-col sm:flex-row w-full gap-4 lg:gap-10 justify-center items-center lg:justify-start"
+        >
+            <Button variant="primary" size="md" href="/contact"
+                >Wujudkan Ide Digital</Button
+            >
+            <Button variant="outline" size="md" href="/about">Portofolio</Button
+            >
+        </div>
+    </article>
+
+    <!-- Gambar Hero -->
+    <div class="w-full lg:w-[45%] flex justify-center items-center">
+        <Image
+            class="mx-auto pointer-events-none w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-full"
+            src={heroImage}
+            alt="kofa-with-blob"
+            loading="eager"
+        />
+    </div>
+</section>

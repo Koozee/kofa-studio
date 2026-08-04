@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import type { Service } from "../../data/service";
+
+interface Props {
+    service: Service;
+}
+
+const { service } = Astro.props;
+
+const variantClasses = {
+    blue: "bg-gradient-to-br from-[#4f8ef7] to-[#1a4fd8] text-white",
+    green: "bg-gradient-to-br from-[#34d058] to-[#15803d] text-white",
+    yellow: "bg-gradient-to-br from-[#fbbf24] to-[#d97706] text-white",
+    brown: "bg-gradient-to-br from-[#d4a55a] to-[#7c4a0a] text-white",
+    purple: "bg-gradient-to-br from-[#c084fc] to-[#6d28d9] text-white",
+};
+
+const bgColor = variantClasses[service.variant || "blue"];
+---
+
+<div
+    class={`w-full h-full border-4 border-white/30 shadow-xl rounded-2xl p-3 sm:p-4 md:p-5 lg:p-6 flex flex-col items-center justify-around cursor-pointer transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl hover:brightness-110 ${bgColor}`}
+>
+    <h6
+        class="font-extrabold text-sm sm:text-base md:text-lg lg:text-xl text-center drop-shadow-sm leading-snug"
+    >
+        {service.title}
+    </h6>
+    <Image
+        src={service.icon}
+        alt={service.title}
+        class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 object-contain drop-shadow-lg"
+    />
+    <p
+        class="text-white/85 text-xs sm:text-sm md:text-base lg:text-base text-center font-medium leading-snug"
+    >
+        {service.description}
+    </p>
+</div>

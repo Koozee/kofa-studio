@@ -1,0 +1,39 @@
+---
+interface Props {
+    variant: "primary" | "secondary" | "outline";
+    href?: string;
+    size: "sm" | "md" | "lg";
+    url?: string;
+}
+const variantClasses: Record<"primary" | "secondary" | "outline", string> = {
+    primary:
+        "bg-blue-600 text-white border-2 border-blue-600 hover:bg-transparent hover:text-black",
+    secondary:
+        "bg-amber-600 text-white border-2 border-amber-600 hover:bg-transparent hover:text-black",
+    outline: "border-2 text-slate-800 border-amber-600 hover:bg-amber-600 hover:text-white",
+};
+const sizeClasses: Record<"sm" | "md" | "lg", string> = {
+    sm: "w-40 px-4 py-2 text-sm inline-flex justify-center items-center",
+    md: "w-56 px-6 py-3 text-base inline-flex justify-center items-center",
+    lg: "w-72 px-8 py-4 text-lg inline-flex justify-center items-center",
+};
+const { variant, size, url, href } = Astro.props;
+---
+
+{
+    href ? (
+        <a
+            href={url}
+            class={`${variantClasses[variant]} ${sizeClasses[size]} rounded-lg font-bold transition-all duration-300 ease-out cursor-pointer`}
+        >
+            <slot />
+        </a>
+    ) : (
+        <button
+            type="button"
+            class={`${variantClasses[variant]} ${sizeClasses[size]} rounded-lg font-bold transition-all duration-300 ease-out cursor-pointer`}
+        >
+            <slot />
+        </button>
+    )
+}
