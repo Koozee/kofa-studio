@@ -1,4 +1,77 @@
 ---
-
+import { Image } from "astro:assets";
+import logoKofa from "../../assets/images/logo-kofa.webp";
+import { footerData } from "../../data/footer";
+import CardContact from "../ui/CardContact.astro";
 ---
 
+<footer class="w-full px-10 py-6 sm:py-8 lg:py-10">
+    <CardContact />
+
+    <!-- Bottom bar: tagline + socials -->
+    <div
+        class="w-full max-w-screen-2xl mx-auto mt-12 sm:mt-16 lg:mt-20
+               flex flex-col sm:flex-row gap-8 sm:gap-6 lg:gap-10
+               justify-between items-start"
+    >
+        <!-- Left: tagline + logo -->
+        <div class="w-full sm:w-1/2 flex flex-col items-start gap-4 sm:gap-5">
+            <h3
+                class="capitalize font-extrabold
+                       text-2xl sm:text-3xl md:text-4xl xl:text-5xl 2xl:text-6xl"
+            >
+                <span class="text-blue-600">You name it, </span><span
+                    class="text-amber-600">we build it!</span
+                >
+            </h3>
+            <Image
+                class="w-36 sm:w-44 md:w-52 lg:w-56 xl:w-64 2xl:w-72 h-auto pointer-events-none"
+                src={logoKofa}
+                alt="logo footer kofa"
+            />
+        </div>
+
+        <!-- Right: socials -->
+        <div class="w-full sm:w-1/2 h-auto flex flex-col sm:items-end">
+            <div class="flex flex-col items-start">
+                <h6
+                    class="font-semibold
+                           text-lg sm:text-xl md:text-2xl xl:text-3xl 2xl:text-4xl"
+                >
+                    Ikuti dan Hubungi Kami di
+                </h6>
+                <div class="flex flex-col mt-1">
+                    {
+                        footerData?.map((data) => (
+                            <a
+                                class="flex items-center gap-3 sm:gap-4 lg:gap-5
+                                       px-3 py-2 sm:py-3
+                                       font-semibold
+                                       text-base sm:text-lg xl:text-xl 2xl:text-2xl
+                                       hover:text-blue-600 transition-colors duration-150 ease-in-out"
+                                href={data.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <Image
+                                    class="w-10 h-10 xl:w-12 xl:h-12 2xl:w-14 2xl:h-14 pointer-events-none"
+                                    src={data.icon}
+                                    alt={data.label}
+                                />
+                                <span>{data.label}</span>
+                            </a>
+                        ))
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copyright -->
+    <p
+        class="text-center text-slate-500 mt-8 sm:mt-10
+               text-sm sm:text-base xl:text-lg 2xl:text-xl"
+    >
+        © All rights reserved 2026 - Kofa Studio
+    </p>
+</footer>

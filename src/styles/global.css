@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
+@layer base {
+  html {
+    /* Standard properties for Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.blue.500') theme('colors.blue.200');
+  }
+
+  /* Webkit engine properties for Chrome, Safari, and Edge */
+  html::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: theme('colors.blue.200');
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background-color: theme('colors.blue.500');
+    border-radius: 9999px;
+    border: 2px solid theme('colors.blue.200');
+  }
+}
+
 @theme {
   --animate-fade-in: fade-in 0.4s ease-out;
 

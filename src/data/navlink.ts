@@ -1,10 +1,10 @@
-export interface NavLink {
+interface NavLink {
     label: string;
     href: string;
 }
 
 export const navLinks: NavLink[] = [
-    { label: "Beranda", href: "#home" },
+    { label: "Beranda", href: "#" },
     { label: "Tentang", href: "#about" },
     { label: "Layanan", href: "#services" },
     { label: "Portofolio", href: "#projects" },

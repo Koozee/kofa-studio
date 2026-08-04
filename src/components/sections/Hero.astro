@@ -6,7 +6,7 @@ import Button from "../ui/Button.astro";
 ---
 
 <section
-    class="flex flex-col-reverse lg:flex-row items-center justify-center gap-6 lg:gap-5 w-full min-h-screen bg-[#FAF7F0] px-6 pt-24 pb-16 sm:px-10 lg:pt-10 lg:pb-10 scroll-mt-10" id="home"
+    class="flex flex-col-reverse lg:flex-row items-center justify-center gap-6 lg:gap-5 w-full min-h-screen bg-[#FAF7F0] px-10 pt-24 pb-16 lg:pt-10 lg:pb-10 scroll-mt-10" id="home"
 >
     <!-- Teks & CTA -->
     <article
@@ -18,11 +18,11 @@ import Button from "../ui/Button.astro";
             alt="3 blue line hero"
             class="absolute top-0 right-0 pointer-events-none hidden lg:block"
         />
-        <h1 class="font-bold text-4xl sm:text-5xl lg:text-6xl leading-tight">
+        <h1 class="font-bold text-3xl sm:text-5xl lg:text-6xl 2xl:text-7xl leading-tight">
             Membangun Teknologi Merancang Imajinasi
         </h1>
         <p
-            class="font-light text-base sm:text-lg lg:text-xl leading-relaxed max-w-lg lg:max-w-none"
+            class="font-light text-base sm:text-lg lg:text-xl 2xl:text-2xl leading-relaxed max-w-lg lg:max-w-none"
         >
             <span class="font-semibold text-amber-600">"You name it,</span>
             <span class="font-semibold text-blue-600"> we build it!</span>
@@ -32,10 +32,10 @@ import Button from "../ui/Button.astro";
         <div
             class="flex flex-col sm:flex-row w-full gap-4 lg:gap-10 justify-center items-center lg:justify-start"
         >
-            <Button variant="primary" size="md" href="/contact"
+            <Button variant="primary" size="xl" url="https://wa.me/+6289673457965"
                 >Wujudkan Ide Digital</Button
             >
-            <Button variant="outline" size="md" href="/about">Portofolio</Button
+            <Button variant="outlineBrown" size="xl" url="#projects">Portofolio</Button
             >
         </div>
     </article>

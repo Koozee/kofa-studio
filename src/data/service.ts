@@ -1,6 +1,8 @@
+import type { ImageMetadata } from "astro";
+
 export interface Service {
     title: string;
-    icon: any;
+    icon: ImageMetadata;
     description: string;
     variant?: "blue" | "green" | "yellow" | "brown" | "purple";
     class?: string;

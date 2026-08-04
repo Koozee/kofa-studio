@@ -4,12 +4,21 @@ import type { Project } from "../../data/project";
 
 interface Props {
     project: Project;
+    index: number;
 }
 
-const { project } = Astro.props;
+const { project, index } = Astro.props;
+const modalId = `modal-project-${index}`;
 ---
 
-<div class="group relative overflow-hidden rounded-2xl bg-white shadow-md hover:shadow-2xl transition-all duration-500 ease-out cursor-pointer">
+<!-- Card -->
+<div
+    class="group relative overflow-hidden rounded-2xl bg-white shadow-md hover:shadow-2xl transition-all duration-500 ease-out cursor-pointer"
+    data-modal-target={modalId}
+    role="button"
+    tabindex="0"
+    aria-label={`Lihat detail proyek ${project.title}`}
+>
     <!-- Image Container -->
     <div class="relative overflow-hidden aspect-video">
         <Image
@@ -29,13 +38,114 @@ const { project } = Astro.props;
 
     <!-- Card Footer -->
     <div class="px-3 py-2.5 sm:px-4 sm:py-3 flex items-center gap-2 border-t border-slate-100">
-        <!-- Blue accent dot -->
-        <span class="shrink-0 w-2 h-2 rounded-full bg-linear-to-br from-blue-500 to-blue-700 shadow-sm shadow-blue-300" />
         <h3 class="text-xs sm:text-sm font-bold text-slate-800 leading-snug line-clamp-1 group-hover:text-blue-600 transition-colors duration-300">
             {project.title}
         </h3>
+        <!-- Expand hint icon -->
+        <svg class="ml-auto shrink-0 w-3.5 h-3.5 text-slate-400 group-hover:text-blue-500 transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+        </svg>
     </div>
 
     <!-- Top-right glow accent on hover -->
     <div class="absolute top-0 right-0 w-16 h-16 rounded-bl-full bg-linear-to-bl from-amber-400/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 </div>
+
+<!-- Modal -->
+<div
+    id={modalId}
+    class="modal-overlay fixed inset-0 z-999 flex items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none"
+    role="dialog"
+    aria-modal="true"
+    aria-label={project.title}
+>
+    <!-- Backdrop -->
+    <div class="modal-backdrop absolute inset-0 bg-black/60 backdrop-blur-sm" data-modal-close={modalId}></div>
+
+    <!-- Panel -->
+    <div
+        class="modal-panel relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl
+               translate-y-8 scale-95 transition-all duration-300 ease-out"
+    >
+        <!-- Close button -->
+        <button
+            class="cursor-pointer absolute top-4 right-4 z-10 w-9 h-9 flex items-center justify-center rounded-full bg-white/90 shadow-md text-slate-500 hover:text-slate-900 hover:bg-white transition-all duration-200"
+            data-modal-close={modalId}
+            aria-label="Tutup modal"
+        >
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+
+        <!-- Modal Image -->
+        <div class="relative overflow-hidden rounded-t-3xl aspect-video">
+            <Image
+                src={project.image}
+                alt={project.title}
+                class="w-full h-full object-cover"
+            />
+            <!-- Gradient overlay on image -->
+            <div class="absolute inset-0 bg-linear-to-t from-slate-900/50 to-transparent" />
+        </div>
+
+        <!-- Modal Content -->
+        <div class="px-6 py-6 sm:px-8 sm:py-7">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight mb-3">
+                {project.title}
+            </h2>
+            <p class="text-sm sm:text-lg text-justify leading-relaxed">
+                {project.description}
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Attach open/close logic for all modals on the page
+    document.querySelectorAll<HTMLElement>("[data-modal-target]").forEach((card) => {
+        const modalId = card.dataset.modalTarget!;
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+
+        const panel = modal.querySelector<HTMLElement>(".modal-panel");
+
+        const openModal = () => {
+            modal.classList.remove("opacity-0", "pointer-events-none");
+            modal.classList.add("opacity-100");
+            panel?.classList.remove("translate-y-8", "scale-95");
+            panel?.classList.add("translate-y-0", "scale-100");
+            document.body.style.overflow = "hidden";
+        };
+
+        const closeModal = () => {
+            modal.classList.add("opacity-0");
+            modal.classList.remove("opacity-100");
+            panel?.classList.add("translate-y-8", "scale-95");
+            panel?.classList.remove("translate-y-0", "scale-100");
+            // Wait for animation then hide
+            setTimeout(() => {
+                modal.classList.add("pointer-events-none");
+                document.body.style.overflow = "";
+            }, 300);
+        };
+
+        // Open on card click or Enter key
+        card.addEventListener("click", openModal);
+        card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") openModal();
+        });
+
+        // Close on backdrop / close button
+        modal.querySelectorAll<HTMLElement>("[data-modal-close]").forEach((el) => {
+            el.addEventListener("click", closeModal);
+        });
+
+        // Close on Escape
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !modal.classList.contains("pointer-events-none")) {
+                closeModal();
+            }
+        });
+    });
+</script>

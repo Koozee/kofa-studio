@@ -1,0 +1,40 @@
+---
+import contactBanner from "../../assets/images/banner-contact.webp";
+import Button from "../ui/Button.astro";
+---
+
+<article
+    class="w-[90vw] h-140 mx-auto flex flex-col justify-center items-center lg:gap-20 md:gap-15 sm:gap-10 gap-5 bg-cover bg-center bg-no-repeat p-4 sm:p-5 rounded-2xl"
+    style={{
+        backgroundImage: `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('${contactBanner.src}')`,
+    }}
+>
+    <p
+        class="text-slate-50 text-wrap max-w-[95%] text-center font-semibold text-3xl md:text-5xl leading-normal"
+    >
+        Punya ide seru atau sekadar ingin tanya-tanya dulu? Jangan ragu buat
+        <span class="italic text-slate-200"> "say hi"</span>. Ko dan Fa siap
+        bantu wujudkan proyek digitalmu.
+    </p>
+    <Button
+        class="gap-5 hover:gap-7 tracking-normal"
+        size="xl"
+        variant="white"
+        url="https://wa.me/+6289673457965"
+        >Ayo Mulai <span class="inline-flex items-center"
+            ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="currentColor"
+                class="bi bi-arrow-right"
+                viewBox="0 0 16 16"
+            >
+                <path
+                    fill-rule="evenodd"
+                    d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"
+                ></path>
+            </svg></span
+        ></Button
+    >
+</article>

@@ -6,29 +6,29 @@ import { PROJECTS } from "../../data/project";
 ---
 
 <section
-    class="flex flex-col w-full bg-[#EEF4FA] py-12 sm:py-16 overflow-x-hidden px-5 sm:px-8 lg:px-14 scroll-mt-8"
+    class="flex flex-col w-full bg-[#EEF4FA] py-12 sm:py-16 overflow-x-hidden px-10 scroll-mt-8"
 id="projects">
     <!-- Heading -->
-    <header class="flex flex-col gap-1 text-left mb-6 lg:mb-10">
+    <div class="flex flex-col gap-1 text-left mb-6 lg:mb-10">
         <h2
-            class="text-2xl sm:text-3xl lg:text-[2.2rem] font-extrabold text-slate-900 leading-tight"
+            class="text-2xl sm:text-3xl lg:text-[2.2rem] font-extrabold text-slate-900 leading-tight 2xl:text-4xl"
         >
             Apa Saja yang sudah Kami Kerjakan?
         </h2>
         <p
-            class="text-sm sm:text-base lg:text-[1.05rem] text-slate-500 font-medium w-full sm:w-4/5 lg:w-2/3"
+            class="text-sm sm:text-base lg:text-[1.05rem] text-slate-500 font-medium w-full sm:w-4/5 lg:w-2/3 2xl:text-xl"
         >
             Intip beberapa karya pilihan terbaik yang pernah kami kerjakan.
             Mungkin salah satunya bisa jadi inspirasi untuk proyekmu
             selanjutnya!
         </p>
-    </header>
+    </div>
 
     <!-- Content: grid + decorative character -->
     <div class="flex items-center gap-5 lg:gap-8">
         <!-- Project grid: 1 col mobile → 2 col tablet → 2 col desktop -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 flex-1 w-[60%]">
-            {PROJECTS.map((project) => <CardProject project={project} />)}
+            {PROJECTS.map((project, i) => <CardProject project={project} index={i} />)}
         </div>
 
         <!-- Decorative character — hidden on mobile, visible on sm and up -->        

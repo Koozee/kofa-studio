@@ -23,17 +23,17 @@ const bgColor = variantClasses[service.variant || "blue"];
     class={`w-full h-full border-4 border-white/30 shadow-xl rounded-2xl p-3 sm:p-4 md:p-5 lg:p-6 flex flex-col items-center justify-around cursor-pointer transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-2xl hover:brightness-110 ${bgColor}`}
 >
     <h6
-        class="font-extrabold text-sm sm:text-base md:text-lg lg:text-xl text-center drop-shadow-sm leading-snug"
+        class="font-extrabold md:text-lg lg:text-xl 2xl:text-3xl text-center drop-shadow-sm leading-snug"
     >
         {service.title}
     </h6>
     <Image
         src={service.icon}
         alt={service.title}
-        class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 object-contain drop-shadow-lg"
+        class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 2xl:w-40 2xl:h-40 object-contain drop-shadow-lg"
     />
     <p
-        class="text-white/85 text-xs sm:text-sm md:text-base lg:text-base text-center font-medium leading-snug"
+        class="text-white text-center font-medium leading-snug md:text-lg lg:text-xl 2xl:text-2xl"
     >
         {service.description}
     </p>

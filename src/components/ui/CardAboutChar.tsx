@@ -22,12 +22,12 @@ export default function CardAboutChar({ char, bgImgSrc, charImgSrc }: Props) {
             </div>
             <div className="w-full md:w-[60%] h-max flex flex-col justify-center items-center px-4 py-8 sm:px-8 sm:py-12 md:px-10 md:py-20 backdrop-blur-xs text-slate-100 rounded-xl">
                 <div className="w-max mb-3 sm:mb-5 text-center">
-                    <h3 className="text-5xl sm:text-6xl lg:text-7xl font-bold">{char}</h3>
-                    <h6 className="text-xl sm:text-2xl lg:text-3xl font-semibold underline underline-offset-8">
+                    <h3 className="text-5xl sm:text-6xl lg:text-7xl 2xl:text-8xl font-bold">{char}</h3>
+                    <h6 className="text-xl sm:text-2xl lg:text-3xl 2xl:text-4xl font-semibold underline underline-offset-8">
                         {char === "Ko" ? "Your Tech Buddy" : "Your Creative Educator"}
                     </h6>
                 </div>
-                <p className="text-base sm:text-xl lg:text-2xl mt-4 font-medium text-center md:text-left">
+                <p className="text-base sm:text-xl lg:text-2xl 2xl:text-3xl mt-4 font-medium text-center md:text-left">
                     {char === "Ko"
                         ? `"Punya ide digital tapi bingung mulai dari mana secara teknis? Sini obrolin bareng Ko. Dari merancang sistem sampai maintenance, Ko siap bantu eksekusi idemu dengan sabar, teliti, dan sesuai kebutuhan."`
                         : `"Punya konten atau materi belajar yang berat dipahami? Fa siap bantu ubah jadi visual dan cerita yang lebih hidup, imajinatif, dan mudah dicerna siapa saja."`}
