@@ -16,7 +16,7 @@ export const TESTIMONIALS: Testimonial[] = [
     },
     {
         name: "Gedang Goreng Team",
-        message: "Landing page buatan tim ini berhasil menaikkan penjualan produk fashion saya hingga 40%. Desainnya kekinian banget!",
+        message: "Landing page buatan tim ini berhasil membantu kami dalam kompetensi. Desainnya kekinian banget!",
         colSpan: "md:col-span-1",
         rowSpan: "row-span-1",
         colorTheme: "yellow",
@@ -30,7 +30,7 @@ export const TESTIMONIALS: Testimonial[] = [
     },
     {
         name: "Budi. P",
-        message: "Perapian dokumen dan pembuatan presentasi skripsi disini sangat memuaskan, prosesnya cepat dan hasilnya rapi.",
+        message: "Perapian dokumen dan pembuatan presentasi skripsi disini memuaskan dan cepat selesai",
         colSpan: "md:col-span-1",
         rowSpan: "row-span-1",
         colorTheme: "pink",
@@ -44,7 +44,7 @@ export const TESTIMONIALS: Testimonial[] = [
     },
     {
         name: "Novita",
-        message: "Website sekolah yang dibuat sangat profesional. Mudah diakses dan tampilannya memuaskan!",
+        message: "Aplikasi absensi berbasis QR untuk sekolah yang dibuat sangat berguna sekali. Mudah diakses dan tampilannya memuaskan!",
         colSpan: "md:col-span-2",
         rowSpan: "row-span-1",
         colorTheme: "white",
