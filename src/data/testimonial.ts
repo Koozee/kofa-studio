@@ -9,7 +9,7 @@ export interface Testimonial {
 export const TESTIMONIALS: Testimonial[] = [
     {
         name: "Siti. M",
-        message: "KoFa Studio mewujudkan impian kami membuat game edukasi. Siswa jadi tidak bosan belajar matematika. Sangat responsif dan profesional!",
+        message: "Kofa Studio membantu banget buat animasi berbasis AI untuk pengenalan tari serimpi. Visualnya bagus dan mudah dipahami oleh peserta didik.",
         colSpan: "md:col-span-2",
         rowSpan: "row-span-2",
         colorTheme: "blue",
