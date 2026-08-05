@@ -6,7 +6,8 @@ import Button from "../ui/Button.astro";
 ---
 
 <section
-    class="flex flex-col-reverse lg:flex-row items-center justify-center gap-6 lg:gap-5 w-full min-h-screen bg-[#FAF7F0] px-10 pt-24 pb-16 lg:pt-10 lg:pb-10 scroll-mt-10" id="home"
+    class="flex flex-col-reverse lg:flex-row items-center justify-center gap-6 lg:gap-5 w-full min-h-screen bg-[#FAF7F0] px-10 pt-24 pb-16 lg:pt-10 lg:pb-10 scroll-mt-10"
+    id="home"
 >
     <!-- Teks & CTA -->
     <article
@@ -16,10 +17,13 @@ import Button from "../ui/Button.astro";
         <!-- Dekorasi particle: hanya tampil di lg ke atas -->
         <Image
             src={particleHero}
-            alt="3 blue line hero"
+            alt=""
+            aria-hidden="true"
             class="absolute top-0 right-0 pointer-events-none hidden lg:block"
         />
-        <h1 class="font-bold text-3xl sm:text-5xl lg:text-6xl 2xl:text-7xl leading-tight">
+        <h1
+            class="font-bold text-3xl sm:text-5xl lg:text-6xl 2xl:text-7xl leading-tight"
+        >
             Membangun Teknologi Merancang Imajinasi
         </h1>
         <p
@@ -33,19 +37,29 @@ import Button from "../ui/Button.astro";
         <div
             class="flex flex-col sm:flex-row w-full gap-4 lg:gap-10 justify-center items-center lg:justify-start"
         >
-            <Button variant="primary" size="xl" url="https://wa.me/+6289673457965" class="hero-cta"
-                >Wujudkan Ide Digital</Button
+            <Button
+                variant="primary"
+                size="xl"
+                url="https://wa.me/+6289673457965?text=Hai%20admin%20Kofa%20Studio%2C%20saya%20tertarik%20dengan%20layanan%20digital%20yang%20ditawarkan.%20Boleh%20minta%20info%20lebih%20lanjut%3F"
+                class="hero-cta">Wujudkan Ide Digital</Button
             >
-            <Button variant="outlineBrown" size="xl" url="#projects" class="hero-cta">Portofolio</Button
+            <Button
+                variant="outlineBrown"
+                size="xl"
+                url="#projects"
+                class="hero-cta">Portofolio</Button
             >
         </div>
     </article>
 
-    <div id="hero-image" class="w-full lg:w-[45%] flex justify-center items-center">
+    <div
+        id="hero-image"
+        class="w-full lg:w-[45%] flex justify-center items-center"
+    >
         <Image
             class="mx-auto pointer-events-none w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-full"
             src={heroImage}
-            alt="kofa-with-blob"
+            alt="Karakter maskot Ko dan Fa dari Kofa Studio siap membantu wujudkan ide digital Anda"
             loading="eager"
         />
     </div>

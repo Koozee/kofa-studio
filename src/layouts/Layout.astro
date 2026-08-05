@@ -6,14 +6,53 @@ interface Props {
 }
 
 const {
-	title = "KoFa Studio | Digital Creative & IT Solutions",
-	description = "KoFa Studio melayani pembuatan website, aplikasi, game edukasi, animasi 2D/3D, dan penataan dokumen dengan desain modern dan interaktif. Wujudkan ide digital Anda bersama kami!",
-	image = "/apple-icon-180x180.png" // Menggunakan icon yang sudah ada sebagai default OG Image
+	title = "Kofa Studio | Jasa Website, Aplikasi, Game Edukasi & Animasi",
+	description = "Kofa Studio adalah studio kreatif digital yang melayani pembuatan website, aplikasi, game edukasi, animasi AI, dan penataan dokumen profesional. Wujudkan ide digital Anda bersama kami!",
+	image = "/og-image.png"
 } = Astro.props;
 
-// Mendapatkan canonical URL
-const siteUrl = Astro.site || 'https://kofastudio.xyz';
-const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+// URL canonical dan OG image — menggunakan Astro.site agar akurat di semua environment
+const siteBase = Astro.site ?? new URL('https://kofastudio.xyz');
+const canonicalURL = new URL(Astro.url.pathname, siteBase);
+const imageURL = new URL(image, siteBase);
+
+// JSON-LD Structured Data
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "LocalBusiness",
+			"name": "Kofa Studio",
+			"alternateName": "KoFa Studio",
+			"description": "Studio kreatif digital yang melayani pembuatan website, aplikasi, game edukasi, animasi AI, dan penataan dokumen profesional.",
+			"url": siteBase.href,
+			"logo": new URL('/og-image.png', siteBase).href,
+			"image": imageURL.href,
+			"telephone": "+6289673457965",
+			"email": "kofastudio@gmail.com",
+			"address": {
+				"@type": "PostalAddress",
+				"addressCountry": "ID"
+			},
+			"sameAs": [
+				"https://instagram.com/kofa.studio",
+				"https://wa.me/6289673457965"
+			],
+			"priceRange": "$$",
+			"areaServed": "Indonesia",
+			"knowsAbout": ["Pembuatan Website", "Pengembangan Aplikasi", "Game Edukasi", "Animasi 3D", "Animasi AI"]
+		},
+		{
+			"@type": "WebSite",
+			"name": "Kofa Studio",
+			"url": siteBase.href,
+			"potentialAction": {
+				"@type": "ContactAction",
+				"target": "https://wa.me/6289673457965"
+			}
+		}
+	]
+};
 ---
 
 <!doctype html>
@@ -35,15 +74,20 @@ const canonicalURL = new URL(Astro.url.pathname, siteUrl);
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:image" content={new URL(image, canonicalURL)} />
-		<meta property="og:site_name" content="KoFa Studio" />
+		<meta property="og:image" content={imageURL} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Kofa Studio — Digital Creative & IT Solutions" />
+		<meta property="og:site_name" content="Kofa Studio" />
+		<meta property="og:locale" content="id_ID" />
 
 		<!-- Twitter -->
 		<meta property="twitter:card" content="summary_large_image" />
 		<meta property="twitter:url" content={canonicalURL} />
 		<meta property="twitter:title" content={title} />
 		<meta property="twitter:description" content={description} />
-		<meta property="twitter:image" content={new URL(image, canonicalURL)} />
+		<meta property="twitter:image" content={imageURL} />
+		<meta property="twitter:image:alt" content="Kofa Studio — Digital Creative & IT Solutions" />
 
 		<!-- Icons & PWA -->
 		<link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png" />
@@ -63,8 +107,10 @@ const canonicalURL = new URL(Astro.url.pathname, siteUrl);
 		<meta name="msapplication-TileColor" content="#ffffff" />
 		<meta name="msapplication-TileImage" content="/ms-icon-144x144.png" />
 		<meta name="theme-color" content="#ffffff" />
-		
 		<meta name="generator" content={Astro.generator} />
+
+		<!-- JSON-LD Structured Data -->
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 	</head>
 	<body class="overflow-x-hidden bg-[#EEF4FA] scrollbar-thumb-blue-600 scrollbar-track-blue-100">
 		<slot />

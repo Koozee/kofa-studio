@@ -1,13 +1,18 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import tailwindcss from "@tailwindcss/vite";
-
 import react from '@astrojs/react';
 import partytown from '@astrojs/partytown';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [react(), partytown()],
+  site: 'https://kofastudio.xyz',
+  integrations: [
+    react(),
+    partytown(),
+    sitemap(),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
