@@ -13,5 +13,5 @@ interface Footer {
 export const footerData: Footer[] = [
     {label: "+6289673457965", url: "https://wa.me/+6289673457965", icon: whatsappIcon},
     {label: "Coming Soon", url: "#", icon: youtubeIcon},
-    {label: "Coming Soon", url: "#", icon: tiktokIcon},
+    {label: "Kofa Studio", url: "https://www.tiktok.com/@kofastudio", icon: tiktokIcon},
 ]
